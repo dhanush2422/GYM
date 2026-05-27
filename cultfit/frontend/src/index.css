@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #1B1E26;
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1B1E26; }
+  ::-webkit-scrollbar-thumb { background: #FF3A5C; border-radius: 3px; }
+}
+
+@layer components {
+  .orb {
+    @apply absolute rounded-full opacity-20 blur-3xl pointer-events-none;
+  }
+  .glass-card {
+    background: rgba(37, 40, 48, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .btn-primary {
+    @apply bg-pink text-white font-bold px-8 py-3 rounded-full hover:bg-opacity-90
+           transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95;
+    box-shadow: 0 0 20px rgba(255, 58, 92, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(255, 58, 92, 0.5);
+  }
+  .btn-outline {
+    @apply border border-white/20 text-white font-semibold px-6 py-3 rounded-full
+           hover:border-pink hover:text-pink transition-all duration-300;
+  }
+  .section-heading {
+    @apply font-display font-black uppercase tracking-wider text-4xl md:text-5xl;
+  }
+  .input-field {
+    @apply w-full bg-dark border border-border rounded-xl px-4 py-3 text-white
+           placeholder-gray-500 focus:outline-none focus:border-pink transition-colors;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FF3A5C, #F5A623);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
